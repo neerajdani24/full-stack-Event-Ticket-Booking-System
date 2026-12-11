@@ -73,7 +73,7 @@ npm run seed
 Seeded demo accounts:
 - **Demo User**: `alex@eventpulse.com` / `User@123`
 - **Demo Admin**: `admin@eventpulse.com` / `Admin@123`
-- Walkthrough demo: [docs/screenshots/walkthrough-demo.mp4]
+- **Walkthrough demo**: [project walkthrough](docs/screenshots/walkthrough-demo.mp4)
 
 ### 3. Run Backend & Frontend Locally
 
