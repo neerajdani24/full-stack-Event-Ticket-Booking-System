@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+build/
+
+# Environment variables
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# SQLite databases
+*.db
+*.db-journal
+*.sqlite
+**/*.db
+**/*.db-journal
+**/*.sqlite
+
+# Test coverage & reports
+coverage/
+**/coverage/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local agent tooling
+.agents/
+.gravitas/
