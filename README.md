@@ -2,7 +2,7 @@
 
 A full-stack Event Ticket Booking System built following **Test-Driven Development (TDD)** (`Red -> Green -> Refactor`), SOLID backend architecture, persistent SQLite storage with Prisma ORM, and a responsive React + Tailwind CSS SPA.
 
-> **Live Demo:** _Pending deployment (add Vercel / Render / Railway URL here)_
+> **Live Demo:** _Run locally via the setup instructions below (optional live deployment URL can be added here)._
 
 ## Screenshot Gallery
 
