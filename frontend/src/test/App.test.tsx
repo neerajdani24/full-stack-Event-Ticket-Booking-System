@@ -280,4 +280,35 @@ describe('EventPulse SPA', () => {
     });
     expect(await screen.findByText('React Conf')).toBeInTheDocument();
   });
+
+  it('requires confirmation before deleting an event in Admin Panel', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem('eventpulse_token', 'jwt-admin');
+    mockedApi.getMe.mockResolvedValue(adminUser);
+    mockedApi.getEvents.mockResolvedValue([sampleEvents[0]]);
+    mockedApi.deleteEvent.mockResolvedValue();
+
+    const confirmSpy = vi.spyOn(window, 'confirm');
+
+    render(
+      <MemoryRouter initialEntries={['/admin']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    await screen.findByText('Neon Skyline Live');
+
+    confirmSpy.mockReturnValueOnce(false);
+    await user.click(screen.getByRole('button', { name: /delete/i }));
+    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(mockedApi.deleteEvent).not.toHaveBeenCalled();
+
+    confirmSpy.mockReturnValueOnce(true);
+    await user.click(screen.getByRole('button', { name: /delete/i }));
+    await waitFor(() => {
+      expect(mockedApi.deleteEvent).toHaveBeenCalledWith('e-1');
+    });
+
+    confirmSpy.mockRestore();
+  });
 });

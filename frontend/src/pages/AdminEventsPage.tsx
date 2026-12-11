@@ -110,6 +110,10 @@ export function AdminEventsPage() {
   };
 
   const handleDelete = async (evt: EventItem) => {
+    if (!window.confirm(`Delete "${evt.name}" (${evt.eventCode})? This action cannot be undone.`)) {
+      return;
+    }
+
     setError(null);
     try {
       await api.deleteEvent(evt.id);
