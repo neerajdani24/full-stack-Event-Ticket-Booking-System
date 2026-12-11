@@ -2,10 +2,10 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import {
-  BadRequestError,
   ConflictError,
   UnauthorizedError,
 } from '../errors/AppError';
+import { parseOrThrow } from '../utils/validate';
 import type { IUserRepository, UserRecord } from '../repositories/UserRepository';
 
 export interface AuthConfig {
@@ -55,20 +55,17 @@ export class AuthService {
   ) {}
 
   async register(input: unknown): Promise<AuthResult> {
-    const parsed = registerSchema.safeParse(input);
-    if (!parsed.success) {
-      throw new BadRequestError(parsed.error.issues[0]?.message ?? 'Invalid registration data');
-    }
+    const data = parseOrThrow(registerSchema, input, 'Invalid registration data');
 
-    const normalizedEmail = parsed.data.email.toLowerCase();
+    const normalizedEmail = data.email.toLowerCase();
     const existing = await this.userRepo.findByEmail(normalizedEmail);
     if (existing) {
       throw new ConflictError('An account with this email already exists');
     }
 
-    const passwordHash = await bcrypt.hash(parsed.data.password, AuthService.SALT_ROUNDS);
+    const passwordHash = await bcrypt.hash(data.password, AuthService.SALT_ROUNDS);
     const created = await this.userRepo.create({
-      name: parsed.data.name,
+      name: data.name,
       email: normalizedEmail,
       passwordHash,
       role: 'USER',
@@ -80,18 +77,15 @@ export class AuthService {
   }
 
   async login(input: unknown): Promise<AuthResult> {
-    const parsed = loginSchema.safeParse(input);
-    if (!parsed.success) {
-      throw new BadRequestError(parsed.error.issues[0]?.message ?? 'Invalid login credentials');
-    }
+    const data = parseOrThrow(loginSchema, input, 'Invalid login credentials');
 
-    const normalizedEmail = parsed.data.email.toLowerCase();
+    const normalizedEmail = data.email.toLowerCase();
     const userRecord = await this.userRepo.findByEmail(normalizedEmail);
     if (!userRecord) {
       throw new UnauthorizedError('Invalid email or password');
     }
 
-    const passwordValid = await bcrypt.compare(parsed.data.password, userRecord.passwordHash);
+    const passwordValid = await bcrypt.compare(data.password, userRecord.passwordHash);
     if (!passwordValid) {
       throw new UnauthorizedError('Invalid email or password');
     }
