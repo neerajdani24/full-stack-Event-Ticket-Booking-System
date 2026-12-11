@@ -6,6 +6,7 @@ import {
   NotFoundError,
 } from '../errors/AppError';
 import type { EventRecord } from './EventRepository';
+import { calculateTotalPrice } from '../utils/pricing';
 
 export interface BookingRecord {
   id: string;
@@ -86,7 +87,7 @@ export class PrismaBookingRepository implements IBookingRepository {
         );
       }
 
-      const totalPrice = Math.round(event.ticketPrice * tickets * 100) / 100;
+      const totalPrice = calculateTotalPrice(event.ticketPrice, tickets);
 
       const booking = await tx.booking.create({
         data: {

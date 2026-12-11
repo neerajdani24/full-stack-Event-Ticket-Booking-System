@@ -202,4 +202,33 @@ describe('Bookings API (Integration)', () => {
     expect(added.status).toBe(200);
     expect(added.body.event.seatsAvailable).toBe(55);
   });
+
+  it('rejects booking when event becomes sold out and returns 404 for unknown IDs', async () => {
+    const evt = await seedEvent({ eventCode: 'LAST-2', seatsAvailable: 2 });
+
+    const ok = await request(app)
+      .post(`/api/events/${evt.id}/book`)
+      .set('Authorization', `Bearer ${alice.token}`)
+      .send({ tickets: 2 });
+    expect(ok.status).toBe(201);
+    expect(ok.body.event.seatsAvailable).toBe(0);
+
+    const soldOut = await request(app)
+      .post(`/api/events/${evt.id}/book`)
+      .set('Authorization', `Bearer ${bob.token}`)
+      .send({ tickets: 1 });
+    expect(soldOut.status).toBe(409);
+    expect(soldOut.body.error).toMatch(/sold out/i);
+
+    const missingEvent = await request(app)
+      .post('/api/events/non-existent-id/book')
+      .set('Authorization', `Bearer ${alice.token}`)
+      .send({ tickets: 1 });
+    expect(missingEvent.status).toBe(404);
+
+    const missingBooking = await request(app)
+      .post('/api/bookings/non-existent-id/cancel')
+      .set('Authorization', `Bearer ${alice.token}`);
+    expect(missingBooking.status).toBe(404);
+  });
 });
