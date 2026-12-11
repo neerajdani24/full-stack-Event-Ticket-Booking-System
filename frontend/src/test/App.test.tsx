@@ -6,22 +6,26 @@ import App from '../App';
 import { api } from '../api/client';
 import type { BookingItem, EventItem, User } from '../types';
 
-vi.mock('../api/client', () => ({
-  api: {
-    login: vi.fn(),
-    register: vi.fn(),
-    getMe: vi.fn(),
-    getEvents: vi.fn(),
-    searchEvents: vi.fn(),
-    createEvent: vi.fn(),
-    updateEvent: vi.fn(),
-    deleteEvent: vi.fn(),
-    bookEvent: vi.fn(),
-    addSeats: vi.fn(),
-    getMyBookings: vi.fn(),
-    cancelBooking: vi.fn(),
-  },
-}));
+vi.mock('../api/client', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../api/client')>();
+  return {
+    ...actual,
+    api: {
+      login: vi.fn(),
+      register: vi.fn(),
+      getMe: vi.fn(),
+      getEvents: vi.fn(),
+      searchEvents: vi.fn(),
+      createEvent: vi.fn(),
+      updateEvent: vi.fn(),
+      deleteEvent: vi.fn(),
+      bookEvent: vi.fn(),
+      addSeats: vi.fn(),
+      getMyBookings: vi.fn(),
+      cancelBooking: vi.fn(),
+    },
+  };
+});
 
 const mockedApi = vi.mocked(api);
 
