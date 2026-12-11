@@ -2,6 +2,42 @@
 
 A full-stack Event Ticket Booking System built following **Test-Driven Development (TDD)** (`Red -> Green -> Refactor`), SOLID backend architecture, persistent SQLite storage with Prisma ORM, and a responsive React + Tailwind CSS SPA.
 
+> **Live Demo:** _Pending deployment (add Vercel / Render / Railway URL here)_
+
+## Screenshot Gallery
+
+Capture these locally after `npm run seed` + login with demo accounts.
+
+| View | Screenshot |
+|---|---|
+| 1. Login & Registration | ![Login](./docs/screenshots/login.png) |
+| 2. Events Dashboard | ![Events Dashboard](./docs/screenshots/events-dashboard.png) |
+| 3. Search & Filters | ![Search & Filters](./docs/screenshots/search-filters.png) |
+| 4. Booking Modal | ![Booking Modal](./docs/screenshots/booking-modal.png) |
+| 5. My Bookings (Cancel) | ![My Bookings View](./docs/screenshots/my-bookings.png) |
+| 6. Admin Panel (Create / Edit / Add Seats) | ![Admin Panel](./docs/screenshots/admin-panel.png) |
+
+## 2-Minute Demo Walkthrough
+
+Seeded demo accounts (also available as 1-click quick-fill buttons on `/login`):
+- **Demo User**: `alex@eventpulse.com` / `User@123`
+- **Demo Admin**: `admin@eventpulse.com` / `Admin@123`
+
+### User Flow (~60s)
+1. Open `http://localhost:5173`, click **Demo User**, and click **Sign In** to land on the **Events** dashboard.
+2. Notice upcoming events sorted chronologically, with **Sold Out** disabled on `Midnight Acoustic Sessions`.
+3. Type `Summit` in **Search event name...** (or choose a **Category** / **Min $** / **Max $**) and click **Apply Filters**, then click **Reset**.
+4. Click **Book** on `Neon Skyline Synthwave Live`, set **Number of Tickets** to `2`, verify the live total updates, and click **Confirm Booking** (remaining seats decrement immediately).
+5. Click **My Bookings** in the top navbar, confirm the new `confirmed` booking appears, and click **Cancel Booking** to verify status changes to `cancelled` and seats return to inventory.
+6. Click **Sign Out**.
+
+### Admin Flow (~60s)
+1. On `/login`, click **Demo Admin** and click **Sign In**, then click **Admin Panel** in the top navbar.
+2. Fill **Create New Event** (`Event Code`, `Event Name`, `Venue`, `Category`, `Date & Time`, `Ticket Price`, `Seats Available`) and click **Create Event**.
+3. Click **Edit** on an event row to update details and click **Save Changes**.
+4. Enter `25` in the **Add Seats** input for any event and click **Add** to replenish capacity.
+5. Click **Delete** on a test event and confirm the browser confirmation prompt to remove it.
+
 ## Features
 
 - **JWT Authentication & Role-Based Access Control**: Register and sign in securely with `bcryptjs` password hashing and JWT bearer tokens (`USER` and `ADMIN` roles).
@@ -81,10 +117,6 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full test and coverage summary.
 - `POST /api/events/:id/add-seats` — Add seats `{ "seats": 50 }` (Admin only)
 - `GET /api/bookings/me` — List logged-in user's bookings (protected)
 - `POST /api/bookings/:id/cancel` — Cancel booking owned by user before event starts (protected)
-
-## Application Screenshot
-
-![My Bookings View](./docs/screenshots/my-bookings.png)
 
 ## My AI Usage
 
