@@ -231,4 +231,31 @@ describe('Bookings API (Integration)', () => {
       .set('Authorization', `Bearer ${alice.token}`);
     expect(missingBooking.status).toBe(404);
   });
+
+  it('prevents overbooking when two concurrent requests compete for the last remaining seats', async () => {
+    const evt = await seedEvent({ eventCode: 'RACE-2', seatsAvailable: 2 });
+
+    const [resA, resB] = await Promise.all([
+      request(app)
+        .post(`/api/events/${evt.id}/book`)
+        .set('Authorization', `Bearer ${alice.token}`)
+        .send({ tickets: 2 }),
+      request(app)
+        .post(`/api/events/${evt.id}/book`)
+        .set('Authorization', `Bearer ${bob.token}`)
+        .send({ tickets: 2 }),
+    ]);
+
+    const statuses = [resA.status, resB.status].sort((a, b) => a - b);
+    expect(statuses).toEqual([201, 409]);
+
+    const refreshed = await db.prisma.event.findUnique({ where: { id: evt.id } });
+    expect(refreshed?.seatsAvailable).toBe(0);
+
+    const confirmedBookings = await db.prisma.booking.findMany({
+      where: { eventId: evt.id, status: 'confirmed' },
+    });
+    expect(confirmedBookings).toHaveLength(1);
+    expect(confirmedBookings[0].tickets).toBe(2);
+  });
 });
