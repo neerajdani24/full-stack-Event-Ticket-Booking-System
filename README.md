@@ -22,6 +22,7 @@ Capture these locally after `npm run seed` + login with demo accounts.
 Seeded demo accounts (also available as 1-click quick-fill buttons on `/login`):
 - **Demo User**: `alex@eventpulse.com` / `User@123`
 - **Demo Admin**: `admin@eventpulse.com` / `Admin@123`
+- **Walkthrough demo**: [project walkthrough](docs/screenshots/walkthrough-demo.mp4)
 
 ### User Flow (~60s)
 1. Open `http://localhost:5173`, click **Demo User**, and click **Sign In** to land on the **Events** dashboard.
@@ -73,7 +74,7 @@ npm run seed
 Seeded demo accounts:
 - **Demo User**: `alex@eventpulse.com` / `User@123`
 - **Demo Admin**: `admin@eventpulse.com` / `Admin@123`
-- **Walkthrough demo**: [project walkthrough](docs/screenshots/walkthrough-demo.mp4)
+
 
 ### 3. Run Backend & Frontend Locally
 
