@@ -1,0 +1,61 @@
+// Test-only Prisma schema. Integration tests run against an in-process SQLite
+// file so `npm test` works offline with no external database.
+//
+// Keep the models below in sync with prisma/schema.prisma (production Postgres).
+// This client is generated to ./generated/test-client and is imported only by
+// tests/helpers/testDb.ts.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/test-client"
+}
+
+datasource db {
+  provider = "sqlite"
+  // The URL is always overridden per-suite by testDb.ts; this literal is a placeholder.
+  url      = "file:./test-placeholder.db"
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("USER")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  bookings     Booking[]
+}
+
+model Event {
+  id             String    @id @default(cuid())
+  eventCode      String    @unique
+  name           String
+  venue          String
+  category       String
+  dateTime       DateTime
+  ticketPrice    Float
+  seatsAvailable Int
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  bookings       Booking[]
+
+  @@index([dateTime])
+  @@index([category])
+}
+
+model Booking {
+  id         String   @id @default(cuid())
+  userId     String
+  eventId    String
+  tickets    Int
+  totalPrice Float
+  bookedAt   DateTime @default(now())
+  status     String   @default("confirmed")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([eventId])
+}

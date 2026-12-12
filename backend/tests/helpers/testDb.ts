@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../../generated/test-client';
 
 const TMP_DIR = path.resolve(__dirname, '../.tmp');
 

@@ -9,6 +9,9 @@ build/
 *.tsbuildinfo
 **/*.tsbuildinfo
 
+# Generated Prisma test client
+backend/generated/
+
 # Environment variables
 .env
 **/.env

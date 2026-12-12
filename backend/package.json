@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "prisma generate && tsc",
     "start": "node dist/server.js",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
+    "test": "npm run prisma:generate:test && vitest run",
+    "test:watch": "npm run prisma:generate:test && vitest",
+    "test:coverage": "npm run prisma:generate:test && vitest run --coverage",
     "lint": "tsc --noEmit",
     "prisma:generate": "prisma generate",
+    "prisma:generate:test": "prisma generate --schema prisma/schema.test.prisma",
     "prisma:push": "prisma db push",
     "seed": "tsx prisma/seed.ts"
   },

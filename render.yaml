@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: eventpulse
+    runtime: node
+    plan: free
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /api/health
+    buildCommand: npm --prefix backend install --include=dev && npm --prefix frontend install --include=dev && npm --prefix backend run prisma:push && npm run build && npm run seed
+    startCommand: npm --prefix backend run start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: "24h"

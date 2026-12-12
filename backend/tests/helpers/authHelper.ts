@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
 import request from 'supertest';
 import type { Express } from 'express';
-import type { PrismaClient } from '@prisma/client';
+import type { PrismaClient } from '../../generated/test-client';
 
 export interface SeededUser {
   id: string;

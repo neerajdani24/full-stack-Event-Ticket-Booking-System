@@ -1,6 +1,8 @@
 import cors from 'cors';
 import express, { type Express } from 'express';
+import fs from 'fs';
 import helmet from 'helmet';
+import path from 'path';
 import type { PrismaClient } from '@prisma/client';
 import { AuthController } from './controllers/AuthController';
 import { BookingController } from './controllers/BookingController';
@@ -63,6 +65,19 @@ export function createApp(deps: AppDependencies): Express {
   app.use('/api/auth', createAuthRouter(authController, authenticate));
   app.use('/api/events', createEventRouter(eventController, bookingController, authenticate));
   app.use('/api/bookings', createBookingRouter(bookingController, authenticate));
+
+  // Single-service deployment: serve the built React SPA when it exists.
+  const clientDist = path.resolve(__dirname, '../../frontend/dist');
+  const indexHtml = path.join(clientDist, 'index.html');
+  if (fs.existsSync(indexHtml)) {
+    app.use(express.static(clientDist));
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' || req.path.startsWith('/api')) {
+        return next();
+      }
+      res.sendFile(indexHtml);
+    });
+  }
 
   app.use(errorHandler);
 
