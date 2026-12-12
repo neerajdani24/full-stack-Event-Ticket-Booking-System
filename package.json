@@ -12,5 +12,9 @@
     "test": "npm --prefix backend test && npm --prefix frontend test",
     "build": "npm --prefix backend run build && npm --prefix frontend run build",
     "seed": "npm --prefix backend run seed"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.20",
+    "@neon/env": "^2.1.23"
   }
 }
