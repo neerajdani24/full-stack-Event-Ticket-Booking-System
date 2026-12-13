@@ -122,10 +122,11 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full test and coverage summary.
 
 ## My AI Usage
 
-- **AI Tools Used**: Antigravity (powered by Gemini) for architecture planning, TDD Red-Green-Refactor implementation, test generation, debugging, and live browser verification.
+- **AI Tools Used**: Antigravity (powered by Gemini) for architecture planning, TDD Red-Green-Refactor implementation, test generation, debugging, live browser verification, and deployment configuration.
 - **How AI Was Used**:
-  - Designed the layered SOLID backend (`repositories`, `services`, `controllers`, `middleware`, `errors`) and Prisma SQLite schema.
-  - Wrote failing unit and integration tests first (`Red`), implemented minimal passing code (`Green`), and extracted shared validation, HTTP error-wrapping, and pricing utilities (`Refactor`) across Auth, Events, and Bookings.
-  - Built the React + Tailwind CSS SPA and React Testing Library UI tests, catching a ticket-quantity input state bug during TDD and fixing a desktop navbar wrap identified during live browser verification.
+  - Designed the layered SOLID backend (`repositories`, `services`, `controllers`, `middleware`, `errors`) and Prisma data model (PostgreSQL in production via Neon, with `prisma/schema.test.prisma` for isolated offline SQLite tests).
+  - Wrote failing unit and integration tests first (`Red`), implemented minimal passing code (`Green`), and extracted shared validation, HTTP error-wrapping, and pricing utilities (`Refactor`) across Auth, Events, and Bookings — including a concurrent booking race-condition integration test (`Promise.all`).
+  - Built the React + Tailwind CSS SPA and React Testing Library UI tests, catching a ticket-quantity input state bug during TDD, adding a delete confirmation guard in the Admin Panel, and fixing a desktop navbar wrap during live browser verification.
+  - Captured live application screenshots in [`docs/screenshots/`](./docs/screenshots/) and a captioned demo walkthrough, and configured single-service Render deployment (`render.yaml`) serving the built SPA from Express.
   - Raw unedited session transcripts are stored in [`prompts/`](./prompts/).
 - **Reflection**: Using AI within a strict TDD loop accelerated boilerplate and test authoring while keeping business rules (atomic seat locking, unique `eventCode`, ownership-checked cancellation) deterministic and verified by automated tests at every commit.
