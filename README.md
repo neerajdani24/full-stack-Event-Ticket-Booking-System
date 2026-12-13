@@ -1,8 +1,8 @@
 # EventPulse — Full-Stack Event Ticket Booking System
 
-A full-stack Event Ticket Booking System built following **Test-Driven Development (TDD)** (`Red -> Green -> Refactor`), SOLID backend architecture, persistent SQLite storage with Prisma ORM, and a responsive React + Tailwind CSS SPA.
+A full-stack Event Ticket Booking System built following **Test-Driven Development (TDD)** (`Red -> Green -> Refactor`), SOLID backend architecture, persistent PostgreSQL (Neon) storage with Prisma ORM (and isolated SQLite for offline tests), and a responsive React + Tailwind CSS SPA.
 
-> **Live Demo:** _Run locally via the setup instructions below (optional live deployment URL can be added here)._
+> **Live Demo:** https://eventpulse-tc1c.onrender.com
 
 ## Screenshot Gallery
 
